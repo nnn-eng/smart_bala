@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ұлттық киім – Ұлттық код | Жоба платформасы</title>
+    <style>
+        /* -------------------- Базовые стили -------------------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', 'Arial', sans-serif;
+            background: #fdf8f2;
+            color: #2c2c2c;
+            line-height: 1.6;
+            transition: background 0.3s, color 0.3s;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* -------------------- Тёмная тема -------------------- */
+        body.dark {
+            background: #1e1814;
+            color: #e8ddd0;
+        }
+        body.dark .card {
+            background: #2d241e;
+            border-color: #4a3a30;
+            color: #ddd0c0;
+        }
+        body.dark .nav-links {
+            background: #2d241e;
+            border-bottom-color: #3d322a;
+        }
+        body.dark .nav-links a {
+            color: #e8ddd0;
+        }
+        body.dark .nav-links a:hover,
+        body.dark .nav-links a.active {
+            border-bottom-color: #d4a373;
+            color: #d4a373;
+        }
+        body.dark .section-title {
+            color: #d4a373;
+        }
+        body.dark .stat-bar .track {
+            background: #3d322a;
+        }
+        body.dark .quote {
+            background: #2d241e;
+            border-left-color: #d4a373;
+        }
+        body.dark .hero {
+            background: linear-gradient(145deg, #3d241a, #1f110c);
+        }
+        body.dark .btn-outline {
+            border-color: #d4a373;
+            color: #d4a373;
+        }
+        body.dark .btn-outline:hover {
+            background: #d4a373;
+            color: #1e1814;
+        }
+        body.dark .gallery-grid .item {
+            background-color: #3d322a;
+            border-color: #5a4a3a;
+        }
+        body.dark footer {
+            background: #0f0a07;
+            color: #b8a899;
+        }
+        body.dark .ornament-border {
+            border-image: repeating-linear-gradient(45deg, #d4a373, #d4a373 10px, transparent 10px, transparent 20px) 30;
+        }
+
+        /* -------------------- Орнаменты (SVG) -------------------- */
+        .ornament-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.05;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cpath d='M80 0 L100 50 L150 50 L110 80 L130 130 L80 100 L30 130 L50 80 L10 50 L60 50 Z' fill='%238b3a2b' opacity='0.3'/%3E%3C/svg%3E");
+            background-repeat: repeat;
+            background-size: 160px 160px;
+        }
+        body.dark .ornament-bg {
+            opacity: 0.08;
+        }
+
+        /* -------------------- Hero -------------------- */
+        .hero {
+            position: relative;
+            background: linear-gradient(145deg, #8b3a2b 0%, #5a241a 100%);
+            color: white;
+            padding: 60px 0 40px;
+            text-align: center;
+            border-bottom: 8px solid #e4b77d;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cpath d='M60 0 L75 45 L120 45 L85 70 L100 115 L60 90 L20 115 L35 70 L0 45 L45 45 Z' fill='rgba(255,215,140,0.08)'/%3E%3C/svg%3E");
+            background-size: 120px 120px;
+            opacity: 0.4;
+        }
+        .hero::after {
+            content: "✦ ✦ ✦";
+            position: absolute;
+            bottom: 10px;
+            right: 30px;
+            font-size: 2rem;
+            letter-spacing: 20px;
+            opacity: 0.15;
+            color: #ffd78a;
+        }
+        .hero .container {
+            position: relative;
+            z-index: 2;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.4);
+        }
+        .hero .sub {
+            font-size: 1.3rem;
+            margin-top: 10px;
+            opacity: 0.95;
+            background: rgba(255,215,140,0.15);
+            display: inline-block;
+            padding: 8px 30px;
+            border-radius: 60px;
+            border: 1px solid rgba(255,215,140,0.3);
+            backdrop-filter: blur(4px);
+        }
+        .hero .badge {
+            margin-top: 25px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .hero .badge span {
+            background: rgba(255,255,255,0.10);
+            backdrop-filter: blur(4px);
+            padding: 8px 22px;
+            border-radius: 40px;
+            border: 1px solid rgba(255,255,255,0.1);
+            font-weight: 500;
+        }
+        .theme-toggle {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            background: rgba(255,255,255,0.15);
+            border: none;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 600;
+            z-index: 5;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: 0.2s;
+        }
+        .theme-toggle:hover {
+            background: rgba(255,255,255,0.25);
+        }
+
+        /* -------------------- Навигация -------------------- */
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            padding: 14px 0;
+            background: rgba(255, 252, 248, 0.92);
+            backdrop-filter: blur(8px);
+            border-bottom: 3px solid #e4b77d;
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            transition: background 0.3s;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #5a241a;
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 4px 8px;
+            border-bottom: 3px solid transparent;
+            transition: 0.2s;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .nav-links a::before {
+            content: "◆";
+            color: #b8863d;
+            margin-right: 6px;
+            font-size: 0.6rem;
+            opacity: 0.6;
+        }
+        .nav-links a:hover,
+        .nav-links a.active {
+            border-bottom-color: #8b3a2b;
+            color: #8b3a2b;
+        }
+        .nav-links a.active {
+            font-weight: 700;
+        }
+
+        /* -------------------- Секции (страницы) -------------------- */
+        .page {
+            display: none;
+            padding: 40px 0;
+            animation: fadeIn 0.4s ease;
+        }
+        .page.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(10px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #3d1f16;
+            margin-bottom: 25px;
+            padding-left: 20px;
+            border-left: 8px solid #e4b77d;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .section-title::before {
+            content: "◈";
+            color: #b8863d;
+            font-size: 1.8rem;
+            margin-right: 8px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        .card {
+            background: white;
+            padding: 28px;
+            border-radius: 24px;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.06);
+            transition: 0.25s ease;
+            border: 2px solid transparent;
+            border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cpath d='M30 0 L37 22 L60 22 L42 38 L48 60 L30 46 L12 60 L18 38 L0 22 L23 22 Z' fill='%23b8863d' opacity='0.15'/%3E%3C/svg%3E") 30 round;
+        }
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 45px rgba(0,0,0,0.08);
+        }
+        .card h3 {
+            color: #5a241a;
+            margin-bottom: 14px;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .card h3::before {
+            content: "❧";
+            color: #b8863d;
+            font-size: 1.6rem;
+        }
+        .card ul {
+            padding-left: 22px;
+        }
+        .card li {
+            margin-bottom: 6px;
+        }
+
+        /* -------------------- Статистика -------------------- */
+        .stat-bar {
+            margin: 14px 0;
+        }
+        .stat-bar .label {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+        .stat-bar .track {
+            width: 100%;
+            height: 22px;
+            background: #eee8e0;
+            border-radius: 40px;
+            margin-top: 4px;
+            overflow: hidden;
+            border: 1px solid #d4b48a;
+        }
+        .stat-bar .fill {
+            height: 100%;
+            border-radius: 40px;
+            background: linear-gradient(90deg, #b07d5a, #8b3a2b);
+            color: white;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            padding-left: 12px;
+            font-weight: 700;
+            transition: width 0.8s ease;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpath d='M10 0 L12 7 L19 7 L13 12 L15 19 L10 14 L5 19 L7 12 L1 7 L8 7 Z' fill='rgba(255,255,255,0.1)'/%3E%3C/svg%3E");
+            background-size: 20px 20px;
+        }
+        .fill.gold { background: linear-gradient(90deg, #c9a062, #b8863d); }
+        .fill.brick { background: linear-gradient(90deg, #a55941, #7a3322); }
+        .fill.dark { background: linear-gradient(90deg, #4d3a2b, #2d1f16); }
+
+        .quote {
+            background: #f6f0ea;
+            padding: 22px 30px;
+            border-radius: 60px 20px 60px 20px;
+            font-style: italic;
+            border-left: 8px solid #b07d5a;
+            margin: 20px 0;
+            font-size: 1.05rem;
+            position: relative;
+        }
+        .quote::before {
+            content: "〰️";
+            position: absolute;
+            top: -10px;
+            right: 20px;
+            font-size: 2rem;
+            opacity: 0.2;
+            transform: rotate(15deg);
+        }
+        .quote::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: repeating-linear-gradient(90deg, #b8863d, #b8863d 10px, transparent 10px, transparent 20px);
+            border-radius: 0 0 60px 20px;
+        }
+
+        /* -------------------- Таймлайн -------------------- */
+        .timeline {
+            position: relative;
+            padding-left: 40px;
+            margin: 20px 0;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 12px;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: repeating-linear-gradient(to bottom, #d4b48a, #d4b48a 10px, transparent 10px, transparent 20px);
+        }
+        .timeline-item {
+            margin-bottom: 28px;
+            position: relative;
+            padding-left: 20px;
+        }
+        .timeline-item::before {
+            content: "◆";
+            position: absolute;
+            left: -32px;
+            top: 0;
+            color: #8b3a2b;
+            font-size: 1.4rem;
+            text-shadow: 0 0 0 2px #fdf8f2;
+        }
+        .timeline-item strong {
+            color: #8b3a2b;
+            font-size: 1.1rem;
+            display: block;
+        }
+        .timeline-item p {
+            margin-top: 4px;
+        }
+
+        /* -------------------- Кнопки -------------------- */
+        .btn {
+            display: inline-block;
+            background: #8b3a2b;
+            color: white;
+            padding: 14px 36px;
+            border-radius: 60px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: 0.2s;
+            border: none;
+            font-size: 1rem;
+            cursor: pointer;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath d='M20 0 L25 15 L40 15 L28 25 L33 40 L20 30 L7 40 L12 25 L0 15 L15 15 Z' fill='rgba(255,255,255,0.06)'/%3E%3C/svg%3E");
+            background-repeat: repeat;
+            background-size: 40px 40px;
+        }
+        .btn:hover {
+            background-color: #5a241a;
+            transform: scale(1.03);
+            box-shadow: 0 8px 25px rgba(139,58,43,0.3);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #8b3a2b;
+            color: #8b3a2b;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath d='M20 0 L25 15 L40 15 L28 25 L33 40 L20 30 L7 40 L12 25 L0 15 L15 15 Z' fill='rgba(139,58,43,0.06)'/%3E%3C/svg%3E");
+        }
+        .btn-outline:hover {
+            background: #8b3a2b;
+            color: white;
+        }
+
+        /* -------------------- Галерея -------------------- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 18px;
+            margin-top: 16px;
+        }
+        .gallery-grid .item {
+            aspect-ratio: 1/1;
+            background: #ddd2c6;
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: #4d3425;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 24 24' fill='none' stroke='%238b3a2b' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='3' width='18' height='18' rx='2' ry='2'/><circle cx='8.5' cy='8.5' r='1.5'/><polyline points='21 15 16 10 5 21'/></svg>");
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: 50px;
+            background-color: #e8dfd6;
+            border: 3px solid #b48d72;
+            transition: 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+        .gallery-grid .item::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath d='M20 0 L25 15 L40 15 L28 25 L33 40 L20 30 L7 40 L12 25 L0 15 L15 15 Z' fill='rgba(139,58,43,0.04)'/%3E%3C/svg%3E") repeat;
+            pointer-events: none;
+        }
+        .gallery-grid .item:hover {
+            transform: scale(1.02);
+            border-color: #8b3a2b;
+        }
+        .gallery-grid .item span {
+            background: rgba(255,255,240,0.85);
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            backdrop-filter: blur(4px);
+            z-index: 2;
+        }
+
+        /* -------------------- Футер -------------------- */
+        footer {
+            background: #2d1f16;
+            color: #d4c6b8;
+            text-align: center;
+            padding: 40px 0 30px;
+            margin-top: 30px;
+            border-top: 8px solid #e4b77d;
+            position: relative;
+        }
+        footer::before {
+            content: "";
+            position: absolute;
+            top: -8px;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: repeating-linear-gradient(90deg, #e4b77d, #e4b77d 20px, #8b3a2b 20px, #8b3a2b 40px);
+        }
+        footer a {
+            color: #e4b77d;
+            text-decoration: none;
+        }
+        footer .social a {
+            margin: 0 12px;
+            font-size: 1.4rem;
+            display: inline-block;
+            background: rgba(255,255,255,0.05);
+            padding: 6px 12px;
+            border-radius: 40px;
+            transition: 0.2s;
+        }
+        footer .social a:hover {
+            background: rgba(255,215,140,0.15);
+        }
+
+        /* -------------------- Адаптивность -------------------- */
+        @media (max-width: 800px) {
+            .hero h1 { font-size: 2.2rem; }
+            .grid-2 { grid-template-columns: 1fr; }
+            .nav-links { gap: 10px; }
+            .nav-links a { font-size: 0.8rem; padding: 4px 4px; }
+            .section-title { font-size: 1.8rem; }
+            .theme-toggle { top: 10px; right: 15px; padding: 6px 12px; font-size: 0.8rem; }
+            .timeline { padding-left: 30px; }
+        }
+        @media (max-width: 500px) {
+            .hero h1 { font-size: 1.8rem; }
+            .hero .sub { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Фоновый орнамент -->
+    <div class="ornament-bg"></div>
+
+    <!-- HERO -->
+    <header class="hero">
+        <button class="theme-toggle" id="themeToggle">🌙 Түн</button>
+        <div class="container">
+            <h1>ҰЛТТЫҚ КИІМ — ҰЛТТЫҚ КОД</h1>
+            <div class="sub">Қазіргі жастар арасындағы рөлі • Ғылыми жоба 2026</div>
+            <div class="badge">
+                <span>📚 Қазақстан тарихы</span>
+                <span>👥 10-сынып</span>
+                <span>🏛️ Қызылорда</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- НАВИГАЦИЯ -->
+    <nav class="nav-links container" id="navbar">
+        <a href="#home" class="active" data-page="home">Басты</a>
+        <a href="#about" data-page="about">Аннотация</a>
+        <a href="#history" data-page="history">Тарих</a>
+        <a href="#timeline" data-page="timeline">Шежіре</a>
+        <a href="#trends" data-page="trends">Трендтер</a>
+        <a href="#survey" data-page="survey">Сауалнама</a>
+        <a href="#dashboard" data-page="dashboard">📊 Дашборд</a>
+        <a href="#gallery" data-page="gallery">Галерея</a>
+    </nav>
+
+    <!-- КОНТЕЙНЕР ДЛЯ СТРАНИЦ -->
+    <main class="container">
+
+        <!-- СТРАНИЦА: Басты -->
+        <section id="home" class="page active">
+            <h2 class="section-title">Қош келдіңіз!</h2>
+            <div class="card">
+                <p>Бұл платформа <strong>«Ұлттық киімнің қазіргі жастар арасындағы рөлі»</strong> ғылыми жобасының цифрлық көрінісі.</p>
+                <p>Жобаның толық мазмұнымен жоғарыдағы вкладкалар арқылы танысуға болады.</p>
+                <p style="margin-top:16px;">📌 <strong>Зерттеу нысаны:</strong> Қазіргі жастардың ұлттық киімге көзқарасы.</p>
+                <p>📌 <strong>Мақсат:</strong> Ұлттық киімнің мәдени және тәрбиелік маңызын анықтау.</p>
+                <div class="quote" style="margin-top:20px;">
+                    «Ұлттық киім – халқымыздың тарихын, мәдениетін, салт-дәстүрін, дүниетанымын және ұлттық ерекшелігін көрсететін баға жетпес мұра.»
+                </div>
+            </div>
+        </section>
+
+        <!-- СТРАНИЦА: Аннотация -->
+        <section id="about" class="page">
+            <h2 class="section-title">📖 Аннотация</h2>
+            <div class="card">
+                <p><strong>Мақсат:</strong> Ұлттық киімнің қазіргі жастар өміріндегі орнын анықтау, оның ұлттық мәдениетті сақтау мен насихаттаудағы рөлін зерттеу.</p>
+                <p><strong>Зерттеу нысаны:</strong> Қазіргі жастардың ұлттық киімге көзқарасы.</p>
+                <div class="quote">
+                    «Ұлттық киім – халқымыздың тарихын, мәдениетін, салт-дәстүрін, дүниетанымын және ұлттық ерекшелігін көрсететін баға жетпес мұра.»
+                </div>
+                <p><strong>Қорытынды:</strong> Ұлттық киім заманауи сәнмен үйлесіп, жастардың ұлттық мәдениетке деген қызығушылығын арттырудың тиімді құралына айналып отыр.</p>
+                <p style="margin-top:12px;"><strong>Зерттеу әдістері:</strong> Сауалнама, әлеуметтік желілерді талдау, әдебиеттерге шолу.</p>
+            </div>
+        </section>
+
+        <!-- СТРАНИЦА: Тарих -->
+        <section id="history" class="page">
+            <h2 class="section-title">🏺 Тарихи маңызы</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>Қазақтың дәстүрлі киімдері</h3>
+                    <ul>
+                        <li><strong>Ерлер:</strong> шапан, тон, ішік, бешпент, тақия, тымақ</li>
+                        <li><strong>Әйелдер:</strong> камзол, көйлек, сәукеле, кимешек</li>
+                        <li><strong>Балалар:</strong> жеңіл әрі ыңғайлы үлгілер</li>
+                    </ul>
+                    <p style="margin-top:16px;">🔹 2024 жылы <strong>қазақ шапаны</strong> ЮНЕСКО-ның материалдық емес мәдени мұралар тізіміне енгізілді.</p>
+                    <p>🔹 Сәукеленің бағасы бірнеше жылқының құнына тең болған.</p>
+                </div>
+                <div class="card">
+                    <h3>Ою-өрнектердің мәні</h3>
+                    <p><strong>«Қошқар мүйіз»</strong> — байлық пен молшылық.</p>
+                    <p><strong>«Түйетабан»</strong> — төзімділік пен беріктік.</p>
+                    <div style="background:#f0ebe4; border-radius:60px; padding:18px; margin-top:16px; text-align:center; border: 2px dashed #b8863d;">
+                        <span style="font-size:2.4rem;">⚡</span> 
+                        <span style="display:block; font-weight:700;">Ұлттық киім – ұрпақтар сабақтастығының символы</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- СТРАНИЦА: Шежіре (таймлайн) -->
+        <section id="timeline" class="page">
+            <h2 class="section-title">⏳ Киім шежіресі</h2>
+            <div class="card">
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <strong>Ежелгі дәуір (сақ, ғұн)</strong>
+                        <p>Тері мен былғарыдан тігілген қарапайым киімдер. Алтын адамның киімі — жоғары мәдениеттің дәлелі.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <strong>Орта ғасырлар (Түркі қағанаты)</strong>
+                        <p>Көшпелі өмір салтына бейімделген шапан, тон, бешпент түрлері пайда болды. Орнаменттер мағыналық жүктеме алды.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <strong>XIX–XX ғғ. (Ресей империясы, Кеңес дәуірі)</strong>
+                        <p>Дәстүрлі киімдер ығыстырыла бастады, бірақ халықтық мерекелерде сақталды. Сәукеле, кимешек ерекше күйде қалды.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <strong>XXI ғ. (Тәуелсіздік жылдары)</strong>
+                        <p>Ұлттық киімге қайта қызығушылық. Этно-стиль пайда болды, жастар заманауи киімдерге ұлттық өрнектерді енгізе бастады.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <strong>2024 – қазіргі уақыт</strong>
+                        <p>Шапан ЮНЕСКО тізімінде. Әлеуметтік желілерде #қазақыстиль трендке айналды. Ұлттық киім – сәннің бір бөлігі.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- СТРАНИЦА: Трендтер -->
+        <section id="trends" class="page">
+            <h2 class="section-title">👗 Заманауи сәндегі ұлттық киім</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>👕 Этно-стиль трендтері</h3>
+                    <ul>
+                        <li>Ұлттық өрнектері бар <strong>худилер</strong> мен футболкалар</li>
+                        <li>Заманауи <strong>камзолдар</strong> және шапанның жаңа үлгілері</li>
+                        <li><strong>Тақия</strong> мен ұлттық аксессуарлар</li>
+                    </ul>
+                    <p style="margin-top:12px;">📱 Хэштегтер: <code>#ұлттықкиім #қазақыстиль #qazaqstyle #ethnofashion</code></p>
+                </div>
+                <div class="card">
+                    <h3>📊 Әлеуметтік желілер әсері</h3>
+                    <p><strong>TikTok</strong> пен <strong>Instagram</strong> миллиондаған көрілімдер жинап, жастардың қызығушылығын арттыруда.</p>
+                    <div class="stat-bar">
+                        <div class="label"><span>Камзол / көйлек</span> <span>67%</span></div>
+                        <div class="track"><div class="fill gold" style="width:67%;">67%</div></div>
+                    </div>
+                    <div class="stat-bar">
+                        <div class="label"><span>Худи / футболка</span> <span>58%</span></div>
+                        <div class="track"><div class="fill brick" style="width:58%;">58%</div></div>
+                    </div>
+                    <div class="stat-bar">
+                        <div class="label"><span>Шапан / күрте</span> <span>45%</span></div>
+                        <div class="track"><div class="fill dark" style="width:45%;">45%</div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- СТРАНИЦА: Сауалнама -->
+        <section id="survey" class="page">
+            <h2 class="section-title">📋 Сауалнама нәтижелері (10-сынып)</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>Ұлттық киімді қалай бағалайсыз?</h3>
+                    <div class="stat-bar">
+                        <div class="label"><span>Мәдени мұра ретінде</span> <span>85%</span></div>
+                        <div class="track"><div class="fill gold" style="width:85%;">85%</div></div>
+                    </div>
+                    <div class="stat-bar">
+                        <div class="label"><span>Сәнді киім ретінде</span> <span>62%</span></div>
+                        <div class="track"><div class="fill brick" style="width:62%;">62%</div></div>
+                    </div>
+                    <div class="stat-bar">
+                        <div class="label"><span>Күнделікті өмірде киюге дайын</span> <span>54%</span></div>
+                        <div class="track"><div class="fill dark" style="width:54%;">54%</div></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>Неліктен ұлттық киім танымал?</h3>
+                    <ul>
+                        <li>✅ Ұлттық ерекшелікті көрсетеді — <strong>78%</strong></li>
+                        <li>✅ Сәнді әрі бірегей — <strong>70%</strong></li>
+                        <li>✅ Дәстүр мен заманауилықты үйлестіреді — <strong>65%</strong></li>
+                    </ul>
+                    <div style="margin-top:18px; background:#e4d9cf; border-radius:40px; padding:14px 22px; border: 2px solid #b8863d;">
+                        <strong>💬 Оқушылардың пікірі:</strong> «Ұлттық киім – біздің мақтанышымыз!»
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- СТРАНИЦА: Дашборд -->
+        <section id="dashboard" class="page" style="text-align:center;">
+            <h2 class="section-title" style="border-left-color:#b8863d; justify-content:center;">📊 Интерактивті дашборд</h2>
+            <div class="card" style="max-width:700px; margin:0 auto;">
+                <p style="font-size:1.2rem;">Зерттеу деректерінің толық визуализациясы — диаграммалар, хэштегтер статистикасы, трендтер.</p>
+                <br>
+                <a href="https://vibe-coding.diaoft.kz/pages/page_6a310a2890498.html" target="_blank" class="btn" style="font-size:1.2rem; padding:16px 56px;">
+                    🚀 Дашбордты ашу
+                </a>
+                <p style="margin-top:16px; opacity:0.7;">Жобаның сандық деректері, инфографика және визуалды талдау.</p>
+            </div>
+        </section>
+
+        <!-- СТРАНИЦА: Галерея -->
+        <section id="gallery" class="page">
+            <h2 class="section-title">🖼️ Галерея (этно-стиль үлгілері)</h2>
+            <p style="margin-bottom:12px;">Заманауи қазақы стильдегі киім үлгілері (орындаушының жеке фотосуреттері мен коллаждары).</p>
+            <div class="gallery-grid">
+                <div class="item"><span><img src="1.jpg" alt="Камзол" style="width:100%; height:100%; object-fit:cover;"></span></div>
+                <div class="item"><span><img src="2.jpg" alt="Худи" style="width:100%; height:100%; object-fit:cover;"></span></div>
+                <div class="item"><span><img src="3.jpg" alt="Көйлек" style="width:100%; height:100%; object-fit:cover;"></span></div>
+                <div class="item"><span><img src="4.jpg" alt="Шапан" style="width:100%; height:100%; object-fit:cover;"></span></div>
+                <div class="item"><span><img src="5.jpg" alt="Тақия" style="width:100%; height:100%; object-fit:cover;"></span></div>
+                <div class="item"><span><img src="6.jpg" alt="Саукеле" style="width:100%; height:100%; object-fit:cover;"></span></div>
+            </div>
+           
+        </section>
+
+    </main>
+
+    <!-- ФУТЕР -->
+    <footer>
+        <div class="container">
+            <p><strong>Ғылыми жоба:</strong> «Ұлттық киімнің қазіргі жастар арасындағы рөлі»</p>
+            <p>Орындаушы: Қызылорда облысы, Жалағаш ауданы 33 орта мектеп ҚММ | Жетекші: тТарих пәні мұғалімі Әбдрашитов Мирамбек Пайзуллаұлы </p>
+            <div class="social" style="margin: 12px 0;">
+                <a href="#">📸</a>
+                <a href="#">🎵</a>
+                <a href="#">📌</a>
+            </div>
+            <p style="margin-top:10px; font-size:0.85rem;">© 2026 · Ұлттық мәдениетті дәріптеу</p>
+        </div>
+    </footer>
+
+    <script>
+        // -------------------- Переключение страниц (вкладок) --------------------
+        const navLinks = document.querySelectorAll('.nav-links a');
+        const pages = document.querySelectorAll('.page');
+
+        function showPage(pageId) {
+            // Скрыть все страницы
+            pages.forEach(p => p.classList.remove('active'));
+            // Показать нужную
+            const target = document.getElementById(pageId);
+            if (target) target.classList.add('active');
+
+            // Обновить активную ссылку
+            navLinks.forEach(link => link.classList.remove('active'));
+            const activeLink = document.querySelector(`.nav-links a[data-page="${pageId}"]`);
+            if (activeLink) activeLink.classList.add('active');
+
+            // Обновить хэш в адресной строке (без перезагрузки)
+            if (history.pushState) {
+                history.pushState(null, '', '#' + pageId);
+            }
+        }
+
+        // Обработчик кликов по навигации
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const pageId = this.getAttribute('data-page');
+                if (pageId) showPage(pageId);
+            });
+        });
+
+        // При загрузке и при изменении хэша
+        window.addEventListener('load', function() {
+            const hash = window.location.hash.replace('#', '') || 'home';
+            showPage(hash);
+            // Запустить анимацию баров, если они есть на активной странице
+            animateBars();
+        });
+
+        window.addEventListener('hashchange', function() {
+            const hash = window.location.hash.replace('#', '') || 'home';
+            showPage(hash);
+        });
+
+        // -------------------- Тёмная тема --------------------
+        const toggle = document.getElementById('themeToggle');
+        toggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark');
+            toggle.textContent = document.body.classList.contains('dark') ? '☀️ Күн' : '🌙 Түн';
+        });
+
+        // -------------------- Анимация баров (при появлении) --------------------
+        function animateBars() {
+            const bars = document.querySelectorAll('.fill');
+            bars.forEach(bar => {
+                const width = bar.style.width;
+                bar.style.width = '0%';
+                setTimeout(() => {
+                    bar.style.width = width;
+                }, 200);
+            });
+        }
+
+        // Наблюдатель за появлением баров при переключении страниц
+        const observer = new MutationObserver(() => {
+            // Если активная страница содержит бары, анимируем их
+            const activePage = document.querySelector('.page.active');
+            if (activePage) {
+                const bars = activePage.querySelectorAll('.fill');
+                bars.forEach(bar => {
+                    const width = bar.style.width;
+                    bar.style.width = '0%';
+                    setTimeout(() => {
+                        bar.style.width = width;
+                    }, 300);
+                });
+            }
+        });
+        // Наблюдаем за изменением классов у страниц
+        pages.forEach(p => {
+            observer.observe(p, { attributes: true, attributeFilter: ['class'] });
+        });
+
+        // Также запускаем анимацию при первом открытии
+        setTimeout(animateBars, 500);
+    </script>
+</body>
+</html>
